@@ -4,7 +4,7 @@ Deploy the repository root using `railway.toml`, which selects `src/LocalPro.Web
 
 1. Add a Railway MySQL database service named `MySQL`.
 2. Add a web service from `scxabeeb/Dalbo`, branch `main`.
-3. Set `ASPNETCORE_ENVIRONMENT=Production`, `SeedDemo=false`, and `ConnectionStrings__Default` using Railway references (not local credentials):
+3. Set `ASPNETCORE_ENVIRONMENT=Production`, `SeedDemo=false`, `RAILWAY_DOCKERFILE_PATH=src/LocalPro.Web/Dockerfile`, and `ConnectionStrings__Default` using Railway references (not local credentials):
 
 ```
 Server=${{MySQL.MYSQLHOST}};Port=${{MySQL.MYSQLPORT}};Database=${{MySQL.MYSQLDATABASE}};User=${{MySQL.MYSQLUSER}};Password=${{MySQL.MYSQLPASSWORD}};
