@@ -23,3 +23,9 @@ releases/
 
 /ctcdalbo/*.apk
 /ctcdalbo/*.sha256
+
+**/key.properties
+**/*.jks
+**/*.keystore
+/ctcdalbo/*.aab
+/ctcdalbo/*.xcarchive/

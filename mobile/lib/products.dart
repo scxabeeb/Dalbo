@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'native_admin.dart';
 import 'api.dart';
 import 'branding.dart';
 
@@ -121,33 +121,5 @@ class _ProductCatalogState extends State<ProductCatalog> {
 class AdminLinkPage extends StatelessWidget {
   const AdminLinkPage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Administration')),
-    body: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Manage your brand, products, services and users on the administration website. Sign in with your administrator email.',
-          ),
-          const SizedBox(height: 20),
-          FilledButton(
-            onPressed: () async {
-              final ok = await launchUrl(
-                Uri.parse('${Api.base}/Manage/Settings'),
-                mode: LaunchMode.externalApplication,
-              );
-              if (!ok && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Unable to open the website.')),
-                );
-              }
-            },
-            child: const Text('Open settings'),
-          ),
-        ],
-      ),
-    ),
-  );
+  Widget build(BuildContext context) => const NativeAdminScreen();
 }

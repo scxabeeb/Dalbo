@@ -45,7 +45,7 @@ app.MapPost("/api/register",async(RegistrationInput input,UserManager<AppUser> u
  if(string.IsNullOrWhiteSpace(input.Name)||input.Name.Length>100||string.IsNullOrWhiteSpace(input.Email)||!new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(input.Email)||input.Password!=input.ConfirmPassword||!input.Terms)return Results.BadRequest(new{error="Enter your name, a valid email, matching passwords and accept the terms."});
  var user=new AppUser{UserName=input.Email.Trim(),Email=input.Email.Trim(),DisplayName=input.Name.Trim()};var result=await users.CreateAsync(user,input.Password??"");return result.Succeeded?Results.Ok():Results.ValidationProblem(result.Errors.GroupBy(e=>e.Code).ToDictionary(g=>g.Key,g=>g.Select(e=>e.Description).ToArray()));
 }).RequireRateLimiting("auth");
-app.MapSocialAuth();
+app.MapSocialAuth();app.MapMobileAdmin();
 app.MapRazorPages();app.MapGroup("/api/auth").MapIdentityApi<AppUser>().RequireRateLimiting("auth");
 app.MapGet("/api/categories",async(AppDbContext db)=>await db.Categories.AsNoTracking().Where(c=>c.Active).OrderBy(c=>c.SortOrder).ToListAsync());
 app.MapGet("/api/professionals",async(string? q,int? category,string? city,bool? available,Marketplace m)=>(await m.Search(q,category,city,available??false)).Select(PublicProfile)).RequireAuthorization(p=>p.AddAuthenticationSchemes(IdentityConstants.ApplicationScheme,IdentityConstants.BearerScheme).RequireAuthenticatedUser());
