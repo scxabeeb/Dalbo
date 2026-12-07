@@ -8,7 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 class Api {
   static const base = String.fromEnvironment(
     'API_URL',
-    defaultValue: 'http://10.0.2.2:5080',
+    defaultValue: 'https://ctcdalbo.capitaltransportco.com',
   );
   static const _storage = FlutterSecureStorage();
   String? token;
