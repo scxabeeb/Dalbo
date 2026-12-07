@@ -29,3 +29,5 @@ releases/
 **/*.keystore
 /ctcdalbo/*.aab
 /ctcdalbo/*.xcarchive/
+
+/ctcdalbo/ios/
