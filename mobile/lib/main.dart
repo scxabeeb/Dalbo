@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'api.dart';
 import 'branding.dart';
 import 'products.dart';
+import 'delete_account.dart';
+import 'privacy.dart';
 import 'services_app.dart';
 
 Color get brandNavy => appBrand.value.primary;
@@ -837,7 +839,7 @@ class _AuthPageState extends State<AuthPage> {
             value: terms,
             onChanged: (v) => setState(() => terms = v ?? false),
             title: Text(
-              'I accept the provisional service terms.',
+              'I accept the service terms and privacy policy.',
               style: TextStyle(fontSize: 12),
             ),
           ),
@@ -846,6 +848,10 @@ class _AuthPageState extends State<AuthPage> {
             style: TextStyle(fontSize: 11, color: muted),
           ),
         ],
+        TextButton(
+          onPressed: () => open(context, PrivacyScreen()),
+          child: Text('Privacy, service terms & support'),
+        ),
         if (error != null)
           Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
@@ -1626,7 +1632,7 @@ class Account extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.settings_outlined, color: brandNavy),
             title: Text('Brand, products & users'),
-            subtitle: Text('Open the administration website'),
+            subtitle: Text('Manage your business in the app'),
             onTap: () => open(c, AdminLinkPage()),
           ),
         ListTile(
@@ -1679,7 +1685,7 @@ class Account extends StatelessWidget {
         ),
         SizedBox(height: 25),
         Text(
-          'Development preview. Payments are arranged directly with professionals. Account verification and production support are not enabled yet.',
+          'CTC DALBO coordinates your service request and assigns a professional. Payment receipts are confirmed by the service team.',
           style: TextStyle(fontSize: 12, color: muted),
         ),
         ListTile(
@@ -1687,6 +1693,19 @@ class Account extends StatelessWidget {
           title: Text('Xirfadlayaasha la xannibay'),
           trailing: Icon(Icons.chevron_right),
           onTap: () => open(c, BlocksPage()),
+        ),
+        ListTile(
+          leading: Icon(Icons.privacy_tip_outlined),
+          title: Text('Privacy & support'),
+          onTap: () => open(c, PrivacyScreen()),
+        ),
+        ListTile(
+          leading: Icon(Icons.delete_outline, color: Colors.red),
+          title: Text('Delete my account'),
+          onTap: () async {
+            await open(c, DeleteAccountScreen());
+            onChanged();
+          },
         ),
         SizedBox(height: 30),
         OutlinedButton(
@@ -1971,6 +1990,10 @@ class SignInPanel extends StatelessWidget {
               onSignedIn();
             },
             child: Text('Soo gal ama isdiiwaangeli ↗'),
+          ),
+          TextButton(
+            onPressed: () => open(c, PrivacyScreen()),
+            child: Text('Privacy & support'),
           ),
         ],
       ),

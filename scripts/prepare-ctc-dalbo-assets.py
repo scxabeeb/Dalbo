@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 from PIL import Image, ImageOps
 root=Path(__file__).resolve().parents[1]
-source=ImageOps.exif_transpose(Image.open(root/'branding/ctc-dalbo/ctc-dalbo-original.jpeg')).convert('RGB')
+source=ImageOps.exif_transpose(Image.open(root/'branding/ctc-dalbo/ctc-dalbo-submitted.png')).convert('RGB')
 web=root/'src/LocalPro.Web/wwwroot/brand';mobile=root/'mobile/assets/brand'
 for folder in (web,mobile):
     logo=source.copy();logo.thumbnail((1254,1254),Image.Resampling.LANCZOS);logo.save(folder/'ctc-dalbo-logo.png',optimize=True)
@@ -28,3 +28,8 @@ for item in json.loads((icons/'Contents.json').read_text())['images']:
     size=round(float(item['size'].split('x')[0])*float(item['scale'].rstrip('x')))
     icon.resize((size,size),Image.Resampling.LANCZOS).save(icons/item['filename'])
 print('Prepared CTC DALBO web, Flutter, Android and iOS assets.')
+
+launch=root/"mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset"
+for scale in (1,2,3):
+    filename="LaunchImage"+("" if scale==1 else f"@{scale}x")+".png"
+    icon.resize((180*scale,180*scale),Image.Resampling.LANCZOS).save(launch/filename)
