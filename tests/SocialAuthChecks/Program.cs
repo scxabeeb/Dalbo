@@ -4,6 +4,20 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Authentication;
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+using LocalPro.Web.Domain;
+
+var passwordHasher = new ResilientPasswordHasher(Options.Create(new PasswordHasherOptions()), NullLogger<ResilientPasswordHasher>.Instance);
+var passwordUser = new AppUser();
+var testPassword = "Example-only!Password123";
+var validHash = passwordHasher.HashPassword(passwordUser, testPassword);
+Check(passwordHasher.VerifyHashedPassword(passwordUser, validHash, testPassword) == PasswordVerificationResult.Success, "Valid password rejected");
+Check(passwordHasher.VerifyHashedPassword(passwordUser, validHash, "incorrect") == PasswordVerificationResult.Failed, "Incorrect password accepted");
+foreach (var malformed in new[] { "not-a-valid-base64-password!", "", "AQ==", Convert.ToBase64String(new byte[] { 1, 2, 3 }) })
+    Check(passwordHasher.VerifyHashedPassword(passwordUser, malformed, testPassword) == PasswordVerificationResult.Failed, "Malformed password record did not fail closed");
+Console.WriteLine("PASS: valid passwords, wrong passwords and malformed stored credential rejection");
 
 static void Check(bool value, string message) { if (!value) throw new Exception(message); }
 using var cache = new MemoryCache(new MemoryCacheOptions());
